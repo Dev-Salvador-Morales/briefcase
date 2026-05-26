@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Le decimos a Tailwind v4 que use la clase .dark para el modo oscuro */
+@variant dark (&:where(.dark, .dark *));
+
+/* Aquí separamos los estilos para mantener el HTML limpio */
+@layer components {
+  /* Fondo y texto general */
+  .layout-base {
+    @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen transition-colors duration-300;
+  }
+
+  /* Tarjetas (Cards) minimalistas */
+  .minimal-card {
+    @apply bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300;
+  }
+
+  /* Títulos principales */
+  .minimal-heading {
+    @apply text-4xl font-bold border-b border-zinc-200 dark:border-zinc-800 pb-4 mb-8;
+  }
+
+  /* Texto de párrafos */
+  .minimal-text {
+    @apply text-zinc-600 dark:text-zinc-400 leading-relaxed;
+  }
+
+  /* Etiquetas (Tags) para tecnologías */
+  .minimal-tag {
+    @apply bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  /* Espacios para imágenes */
+  .image-placeholder {
+    @apply bg-zinc-100 dark:bg-zinc-800 rounded-2xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 overflow-hidden relative;
+  }
+}
