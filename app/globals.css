@@ -1,37 +1,120 @@
 @import "tailwindcss";
 
-/* Le decimos a Tailwind v4 que use la clase .dark para el modo oscuro */
 @variant dark (&:where(.dark, .dark *));
 
-/* Aquí separamos los estilos para mantener el HTML limpio */
+@theme {
+  --color-accent: #2563eb;
+  --color-accent-light: #3b82f6;
+  --color-accent-dark: #1d4ed8;
+}
+
 @layer components {
-  /* Fondo y texto general */
   .layout-base {
     @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen transition-colors duration-300;
   }
 
-  /* Tarjetas (Cards) minimalistas */
   .minimal-card {
     @apply bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300;
   }
 
-  /* Títulos principales */
   .minimal-heading {
     @apply text-4xl font-bold border-b border-zinc-200 dark:border-zinc-800 pb-4 mb-8;
   }
 
-  /* Texto de párrafos */
   .minimal-text {
     @apply text-zinc-600 dark:text-zinc-400 leading-relaxed;
   }
 
-  /* Etiquetas (Tags) para tecnologías */
   .minimal-tag {
-    @apply bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 px-3 py-1 rounded-full text-sm font-medium;
+    @apply bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 px-3 py-1 rounded-full text-sm font-medium;
   }
 
-  /* Espacios para imágenes */
   .image-placeholder {
     @apply bg-zinc-100 dark:bg-zinc-800 rounded-2xl border-2 border-dashed border-zinc-300 dark:border-zinc-700 flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 overflow-hidden relative;
   }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white font-medium text-sm hover:bg-accent-dark transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-200;
+  }
+
+  .timeline {
+    @apply relative space-y-0;
+  }
+
+  .timeline-item {
+    @apply relative pl-8 pb-10 last:pb-0;
+  }
+
+  .timeline-item::before {
+    content: '';
+    @apply absolute left-[7px] top-5 bottom-0 w-0.5 bg-zinc-200 dark:bg-zinc-800;
+  }
+
+  .timeline-item:last-child::before {
+    @apply hidden;
+  }
+
+  .timeline-dot {
+    @apply absolute left-0 top-1.5 w-4 h-4 rounded-full bg-accent ring-4 ring-zinc-50 dark:ring-zinc-950;
+  }
+
+  .evidence-badge {
+    @apply inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 px-2.5 py-1 rounded-lg mt-3;
+  }
+
+  .section-animate {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+}
+
+@layer utilities {
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+
+  .bg-accent-dark {
+    background-color: var(--color-accent-dark);
+  }
+
+  .text-accent {
+    color: var(--color-accent);
+  }
+
+  .border-accent {
+    border-color: var(--color-accent);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
 }
